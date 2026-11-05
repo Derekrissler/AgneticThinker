@@ -129,9 +129,9 @@ function numbersEqual(
   if (diff <= 1e-9 || diff / scale <= 1e-6) return true;
   // Allow rounding: compare at the coarser precision when at least one side is a rounded decimal.
   const places = Math.min(a.decimals, b.decimals);
-  if (Number.isFinite(places) && places >= 1) {
-    const tol = 0.5 * 10 ** -places + 1e-12;
-    return diff <= tol;
+  // Only for >= 2 decimal places, so 0.7 is not accepted for 3/4.
+  if (Number.isFinite(places) && places >= 2) {
+    return diff < 0.5 * 10 ** -places;
   }
   return false;
 }
