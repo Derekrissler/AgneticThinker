@@ -1,0 +1,23 @@
+name = "photo-solver"
+main = "src/index.ts"
+compatibility_date = "2025-10-01"
+
+[vars]
+# Which provider is "model B": "openai" or "groq". Model A is always Gemini.
+SECOND_PROVIDER = "openai"
+GEMINI_MODEL = "gemini-2.5-flash"
+OPENAI_MODEL = "gpt-4.1-mini"
+GROQ_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct"
+# OpenAI image detail: "low" (~85 image tokens, cheapest), "auto" or "high" for dense text.
+OPENAI_IMAGE_DETAIL = "low"
+MAX_DEBATE_ROUNDS = "2"
+# "true" re-sends the image in debate rounds (more accurate on diagrams, more tokens).
+DEBATE_INCLUDE_IMAGE = "false"
+
+# Secrets (never put them here) — set with `wrangler secret put <NAME>`:
+#   GEMINI_API_KEY, OPENAI_API_KEY or GROQ_API_KEY, AUTH_TOKEN (recommended)
+
+# Optional: server-side resize via Cloudflare Images (free tier quota applies).
+# Uncomment to enable; without it the worker relies on the Shortcut's Resize Image step.
+# [images]
+# binding = "IMAGES"
