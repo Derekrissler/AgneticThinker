@@ -1,0 +1,22 @@
+name: photo-solver
+on:
+  push:
+    paths: ["photo-solver/**", ".github/workflows/photo-solver.yml"]
+  pull_request:
+    paths: ["photo-solver/**", ".github/workflows/photo-solver.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: photo-solver
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: photo-solver/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
